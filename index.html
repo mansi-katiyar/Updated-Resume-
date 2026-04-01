@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mansi Portfolio</title>
+
+<style>
+body{ 
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#0f2027,#2c003e,#1a1a40);
+color:#fff;
+}
+
+/* HEADER */
+header{
+text-align:center;
+padding:30px;
+background:rgba(0,0,0,.5);
+box-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+
+header h1{
+margin:0;
+font-size:2.5rem;
+background:linear-gradient(90deg,#ff6ec4,#7873f5);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.typing{
+margin-top:10px;
+font-size:1.1rem;
+border-right:2px solid;
+white-space:nowrap;
+overflow:hidden;
+width:fit-content;
+margin:auto;
+}
+
+header a{
+color:#ffd700;
+text-decoration:none;
+transition:.3s;
+}
+
+header a:hover{
+color:#00ffff;
+text-shadow:0 0 10px #00ffff;
+}
+
+/* SECTIONS */
+section{
+padding:20px;
+margin:20px;
+background:rgba(255,255,255,.08);
+border-radius:15px;
+backdrop-filter:blur(10px);
+box-shadow:0 10px 25px rgba(0,0,0,.4);
+transition:.3s;
+}
+
+section:hover{
+transform:translateY(-5px) scale(1.02);
+}
+
+h2{
+border-bottom:2px solid #fff;
+padding-bottom:5px;
+}
+
+/* SKILLS */
+.skills{
+display:flex;
+flex-wrap:wrap;
+gap:15px;
+}
+
+.skill-card{
+padding:10px 20px;
+border-radius:25px;
+background:linear-gradient(45deg,#ff6ec4,#7873f5);
+box-shadow:0 5px 15px rgba(0,0,0,.4);
+transition:.3s;
+cursor:pointer;
+}
+
+.skill-card:hover{
+transform:scale(1.2) rotate(5deg);
+box-shadow:0 0 20px #ff6ec4;
+}
+
+/* PROJECT CARDS */
+.project-container{
+display:flex;
+flex-wrap:wrap;
+gap:20px;
+}
+
+.project-card{
+padding:20px;
+border-radius:20px;
+background:linear-gradient(145deg,#1a1a40,#2c003e);
+box-shadow:0 10px 30px rgba(0,0,0,.5);
+transition:.4s;
+width:250px;
+text-align:center;
+position:relative;
+overflow:hidden;
+}
+
+.project-card::before{
+content:"";
+position:absolute;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:linear-gradient(120deg,transparent,rgba(255,255,255,0.2),transparent);
+transition:.5s;
+}
+
+.project-card:hover::before{
+left:100%;
+}
+
+.project-card:hover{
+transform:translateY(-10px) scale(1.05);
+}
+
+.project-links a{
+display:inline-block;
+padding:8px 15px;
+border-radius:10px;
+background:linear-gradient(45deg,#ff6ec4,#7873f5);
+color:#fff;
+text-decoration:none;
+}
+
+.project-links a:hover{
+background:#00ffff;
+color:#000;
+}
+
+.project-links button{
+margin-top:10px;
+padding:6px 12px;
+border:none;
+border-radius:8px;
+background:#ff4d4d;
+color:#fff;
+cursor:pointer;
+}
+
+/* INPUT */
+input,button{
+padding:10px;
+margin:5px;
+border-radius:8px;
+border:none;
+}
+
+button{
+background:linear-gradient(45deg,#ff6ec4,#7873f5);
+color:#fff;
+cursor:pointer;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+/* 🔥 BTECH SECTION UI */
+.btech-container{
+display:flex;
+align-items:center;
+justify-content:center;
+flex-wrap:wrap;
+gap:40px;
+}
+
+.circle{
+width:180px;
+height:180px;
+border-radius:50%;
+background:conic-gradient(#ff6ec4 0% 0%, #333 0%);
+display:flex;
+align-items:center;
+justify-content:center;
+box-shadow:0 0 25px #ff6ec4;
+animation:glow 2s infinite alternate;
+}
+
+.inner{
+width:140px;
+height:140px;
+background:#1a1a40;
+border-radius:50%;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+}
+
+.inner h1{
+margin:0;
+color:#00ffff;
+}
+
+.inner p{
+margin:0;
+font-size:.9rem;
+color:#ccc;
+}
+
+@keyframes glow{
+from{box-shadow:0 0 15px #ff6ec4;}
+to{box-shadow:0 0 35px #7873f5;}
+}
+
+/* CHATBOT */
+.chatbot{
+position:fixed;
+bottom:20px;
+right:20px;
+width:320px;
+background:#111;
+border-radius:10px;
+box-shadow:0 10px 30px rgba(0,0,0,.6);
+overflow:hidden;
+}
+
+.chat-header{
+background:#ff6ec4;
+padding:10px;
+text-align:center;
+font-weight:bold;
+}
+
+.chat-body{
+height:260px;
+overflow-y:auto;
+padding:10px;
+}
+
+.chat-msg{margin:6px 0;}
+.user{color:#ffd700;}
+.bot{color:#0ff;}
+
+.chat-input{display:flex;}
+.chat-input input{flex:1;}
+.chat-input button{
+background:#7873f5;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Mansi Katiyar</h1>
+<div class="typing" id="typing"></div>
+
+<p>
+📧 <a href="mailto:mansikatiyar01@gmail.com">mansikatiyar01@gmail.com</a> |
+📱 <a href="tel:+916392362073">+91 6392362073</a>
+</p>
+
+<p>
+🔗 <a href="https://www.linkedin.com/in/mansi-katiyar-98350a292/" target="_blank">LinkedIn</a> |
+💻 <a href="https://github.com/mansi-katiyar" target="_blank">GitHub</a>
+</p>
+</header>
+
+<section>
+<h2>Profile Summary</h2>
+<p>My name is Mansi Katiyar, and I am from Kanpur, Uttar Pradesh. I am in final year of B.Tech from Computer Science and Engineering with specialization in Artificial Intelligence.<br><br>
+
+I am proficient in Full Stack Development and have a strong foundation in Python. I have hands-on experience with MERN-based projects, including a chatbot, better user interface, handle client-server communication and JWT-based authentication deployed, which allowed me to gain practical experience in AI, deployment, and cloud solutions.<br><br>
+
+Additionally, I have experience working with prompt-based AI systems and Claude-style AI models, which has enhanced my ability to develop intelligent, context-aware applications and conversational agents. I am passionate about applying my skills to real-world AI, cloud, and interactive solutions, and I am eager to contribute as a MERN/Python/AI developer in your organization, helping create innovative and scalable AI-driven products.<br></p>
+</section>
+
+<section>
+<h2>Skills</h2>
+<div class="skills">
+<div class="skill-card">HTML5</div>
+<div class="skill-card">CSS3</div>
+<div class="skill-card">Bootstrap</div>
+<div class="skill-card">Tailwind</div>
+<div class="skill-card">JavaScript</div>
+<div class="skill-card">React.js</div>
+<div class="skill-card">Node.js</div>
+<div class="skill-card">MongoDB</div>
+<div class="skill-card">MySQL</div>
+<div class="skill-card">OpenAI API</div>
+<div class="skill-card">OpenCV</div>
+<div class="skill-card">Artificial Intelligence</div>
+<div class="skill-card">Machine Learning</div>
+<div class="skill-card">Deep Learning</div>
+<div class="skill-card">Prompt Engineering</div>
+<div class="skill-card">Claude</div>
+</div>
+</section>
+
+<section>
+<h2>Projects</h2>
+<div class="project-container" id="projectList"></div>
+
+<input type="text" id="projectName" placeholder="Project Name">
+<input type="url" id="projectCode" placeholder="GitHub Link">
+<button onclick="addProject()">Add Project</button>
+</section>
+
+<!-- 🔥 UPDATED BTECH SECTION -->
+<section>
+<h2>B.Tech Performance (Till 7th Sem.)</h2>
+
+<div class="btech-container">
+<div class="circle" id="circle">
+<div class="inner">
+<h1 id="percentText">0%</h1>
+<p>Percentage</p>
+</div>
+</div>
+</div>
+
+</section>
+
+<section>
+<h2>Certificates</h2>
+<div class="skills">
+<div class="skill-card">AI Tools Workshop</div>
+<div class="skill-card">Applying AI to Robotics</div>
+<div class="skill-card">Coding Challenge by Tough Tongue AI</div>
+<div class="skill-card">Adobe India Hackathon</div>
+<div class="skill-card">Coursera Gemini in Gmail</div>
+<div class="skill-card">Creating Engagement in Virtual Reality</div>
+<div class="skill-card">HTML5- The Language</div>
+<div class="skill-card">CSS3</div>
+<div class="skill-card">CodeStorm Hackathon</div>
+<div class="skill-card">Database Management System Part- 1</div>
+<div class="skill-card">Exploring thre relationship between UI and UX Design</div>
+<div class="skill-card">Introduction to Artificial Intelligence</div>
+<div class="skill-card">L' Oreal Sustanibility Challenge</div>
+<div class="skill-card">Node.js</div>
+<div class="skill-card">Logo Designing Course- Communucation Design</div>
+<div class="skill-card">Object Oriented Programming using Python</div>
+<div class="skill-card">Problem Solving Basic  (Hackerrank)</div>
+<div class="skill-card">Programming Fundamentals using Python- Part 1</div>
+<div class="skill-card">Programming Fundamentals using Python Part-2</div>
+<div class="skill-card">Start-up Charcha 3.0</div>
+<div class="skill-card">Tata Crucible Campus Quiz 2025</div>
+<div class="skill-card">Understanding argument reality in business</div>
+<div class="skill-card">Superconductivity From GFIS Technologies to Nanoscale Tunneling</div>
+<div class="skill-card">Women in Leadership- Mastering Key Leadership Competencies</div>
+</div>
+</section>
+
+<!-- CHATBOT -->
+<div class="chatbot">
+<div class="chat-header">Smart Assistant 🤖</div>
+<div class="chat-body" id="chatBody"></div>
+
+<div class="chat-input">
+<input type="text" id="chatInput" placeholder="Ask about me...">
+<button onclick="sendMsg()">Send</button>
+</div>
+</div>
+
+<script>
+// Typing
+const text="Hi, I'm Mansi Katiyar | Full Stack Developer";
+let i=0;
+(function typing(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text[i++];
+setTimeout(typing,80);
+}
+})();
+
+// 🔥 BTECH ANIMATION
+let percent=76.85;
+let count=0;
+let circle=document.getElementById("circle");
+let textEl=document.getElementById("percentText");
+
+let interval=setInterval(()=>{
+if(count>=percent){
+clearInterval(interval);
+}else{
+count+=1;
+textEl.innerHTML=count+"%";
+circle.style.background=`conic-gradient(#ff6ec4 0% ${count}%, #333 ${count}%)`;
+}
+},20);
+
+// Projects + Chatbot
+window.onload=function(){renderProjects();};
+
+function addProject(){
+const name=document.getElementById("projectName").value.trim();
+const code=document.getElementById("projectCode").value.trim();
+
+if(!name||!code)return alert("Enter details");
+
+let p=JSON.parse(localStorage.getItem("projects"))||[];
+p.push({name,code});
+localStorage.setItem("projects",JSON.stringify(p));
+renderProjects();
+}
+
+function renderProjects(){
+const c=document.getElementById("projectList");
+c.innerHTML="";
+let p=JSON.parse(localStorage.getItem("projects"))||[];
+
+p.forEach((x,i)=>{
+let d=document.createElement("div");
+d.className="project-card";
+d.innerHTML=`<h3>${x.name}</h3>
+<a href="${x.code}" target="_blank">View Code</a>
+<br><button onclick="deleteProject(${i})">Delete</button>`;
+c.appendChild(d);
+});
+}
+
+function deleteProject(i){
+let p=JSON.parse(localStorage.getItem("projects"))||[];
+p.splice(i,1);
+localStorage.setItem("projects",JSON.stringify(p));
+renderProjects();
+}
+
+function sendMsg(){
+const input=document.getElementById("chatInput");
+if(!input.value)return;
+addChat(input.value,'user');
+setTimeout(()=>addChat("Ask about skills or projects 😊",'bot'),400);
+input.value="";
+}
+
+function addChat(text,type){
+let d=document.createElement("div");
+d.className="chat-msg "+type;
+d.innerText=(type==='user'?"You: ":"Bot: ")+text;
+document.getElementById("chatBody").appendChild(d);
+}
+</script>
+
+</body>
+</html>
